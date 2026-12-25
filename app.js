@@ -181,7 +181,7 @@ function switchStatusTab(tab) {
         if (!btn) return;
         btn.className = t === tab
             ? "px-5 py-2 rounded-lg text-sm font-bold uppercase transition whitespace-nowrap bg-rose-700 text-white shadow-md cursor-pointer"
-            : "px-5 py-2 rounded-lg text-sm font-bold uppercase transition whitespace-nowrap bg-gray-700/60 text-gray-300 hover:bg-gray-700 cursor-pointer";
+            : "px-5 py-2 rounded-lg text-sm font-bold uppercase transition whitespace-nowrap bg-[#3a1022]/80 text-rose-200/80 hover:bg-[#4c152d] cursor-pointer";
     });
     renderResults();
 }
@@ -193,30 +193,30 @@ function buildFiltersUI() {
 
     container.innerHTML = `
         <div class="flex flex-col shrink-0 min-w-[140px]">
-            <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Culoare</label>
-            <select id="filter-culoare" class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
+            <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">Culoare</label>
+            <select id="filter-culoare" class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
                 ${buildSelectOptionsHTML(CULOARE_OPTIONS, activeFilters.culoare || "Toate")}
             </select>
         </div>
         <div class="flex flex-col shrink-0 min-w-[130px]">
-            <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Tip (zahăr)</label>
-            <select id="filter-zahar" class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
+            <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">Tip (zahăr)</label>
+            <select id="filter-zahar" class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
                 ${buildSelectOptionsHTML(TIP_ZAHAR_OPTIONS, activeFilters.tip_zahar || "Toate")}
             </select>
         </div>
         <div class="flex flex-col shrink-0 min-w-[110px]">
-            <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">An recoltă</label>
-            <select id="filter-an" class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
+            <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">An recoltă</label>
+            <select id="filter-an" class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
                 ${buildSelectOptionsHTML(aniUnici, activeFilters.an || "Toate")}
             </select>
         </div>
         <div class="flex flex-col flex-1 min-w-[170px]">
-            <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Soi / Țară / Regiune</label>
-            <input type="text" id="filter-text1" value="${escapeHtml(activeFilters.text1 || "")}" placeholder="Caută soi sau regiune..." class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white placeholder-gray-500 focus:outline-none focus:border-rose-500">
+            <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">Soi / Țară / Regiune</label>
+            <input type="text" id="filter-text1" value="${escapeHtml(activeFilters.text1 || "")}" placeholder="Caută soi sau regiune..." class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-500">
         </div>
         <div class="flex flex-col flex-1 min-w-[180px]">
-            <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Denumire / Cramă</label>
-            <input type="text" id="filter-text2" value="${escapeHtml(activeFilters.text2 || "")}" placeholder="Caută vin sau cramă..." class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white placeholder-gray-500 focus:outline-none focus:border-rose-500">
+            <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">Denumire / Cramă</label>
+            <input type="text" id="filter-text2" value="${escapeHtml(activeFilters.text2 || "")}" placeholder="Caută vin sau cramă..." class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-500">
         </div>
     `;
 }
@@ -322,41 +322,41 @@ function setViewMode(mode, persist = true) {
 
 function renderWineCard(item, originalIndex) {
     const editBtn = isAdmin ? `
-        <button type="button" onclick="quickToggleStatus(${originalIndex})" class="px-2.5 py-1 bg-gray-700 hover:bg-gray-600 text-amber-300 text-xs font-bold rounded-lg transition cursor-pointer" title="Comută STOC / EPUIZAT">
+        <button type="button" onclick="quickToggleStatus(${originalIndex})" class="px-2.5 py-1 bg-[#3d1225] hover:bg-[#4e1730] text-amber-300 text-xs font-bold rounded-lg transition cursor-pointer" title="Comută STOC / EPUIZAT">
             <i class="fa-solid fa-arrows-rotate"></i>
         </button>
-        <button type="button" onclick="openModal('edit', ${originalIndex})" class="px-2.5 py-1 bg-gray-700 hover:bg-gray-600 text-rose-300 text-xs font-bold rounded-lg transition cursor-pointer" title="Modifică">
+        <button type="button" onclick="openModal('edit', ${originalIndex})" class="px-2.5 py-1 bg-[#3d1225] hover:bg-[#4e1730] text-rose-200 text-xs font-bold rounded-lg transition cursor-pointer" title="Modifică">
             <i class="fa-solid fa-pen-to-square"></i>
         </button>
     ` : "";
 
     return `
-        <article class="bg-gray-900/70 border border-gray-700/80 hover:border-rose-500/50 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-md transition">
+        <article class="bg-[#1d0711]/85 border border-rose-900/60 hover:border-rose-500/70 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-md transition">
             <div class="flex gap-4 items-start">
-                <button type="button" onclick="showDetails(${originalIndex})" class="w-24 h-36 shrink-0 bg-gray-900 border border-gray-700 rounded-xl overflow-hidden flex items-center justify-center relative cursor-pointer group" title="Vezi detalii">
-                    <i class="card-img-placeholder fa-regular fa-image text-2xl text-gray-600 group-hover:text-rose-400 transition"></i>
+                <button type="button" onclick="showDetails(${originalIndex})" class="w-24 h-36 shrink-0 bg-[#14050c] border border-rose-900/60 rounded-xl overflow-hidden flex items-center justify-center relative cursor-pointer group" title="Vezi detalii">
+                    <i class="card-img-placeholder fa-regular fa-image text-2xl text-rose-800 group-hover:text-rose-400 transition"></i>
                     <img class="card-img hidden absolute inset-0 w-full h-full object-cover" data-img-url="${escapeHtml(item.url_img || "")}" src="" alt="${escapeHtml(item.nume_vin)}">
                 </button>
                 <div class="flex-1 min-w-0 space-y-1.5">
                     <button type="button" onclick="showDetails(${originalIndex})" class="text-left text-sm sm:text-base font-bold text-white hover:text-rose-300 transition leading-snug line-clamp-2 cursor-pointer">
                         ${escapeHtml(item.nume_vin || "-")}
                     </button>
-                    <p class="text-xs text-gray-300 font-medium truncate">${escapeHtml(item.producator || "-")}</p>
+                    <p class="text-xs text-rose-100/85 font-medium truncate">${escapeHtml(item.producator || "-")}</p>
                     <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
                         ${renderColorBadge(item.culoare, true)}
-                        <span class="text-[10px] bg-gray-800 text-gray-200 px-2 py-0.5 rounded font-semibold">${escapeHtml(item.tip_zahar || "Sec")}</span>
-                        ${item.an ? `<span class="text-[10px] bg-gray-800 text-gray-300 px-2 py-0.5 rounded font-mono">${escapeHtml(item.an)}</span>` : ""}
+                        <span class="text-[10px] bg-[#3a1022] text-rose-100 px-2 py-0.5 rounded font-semibold">${escapeHtml(item.tip_zahar || "Sec")}</span>
+                        ${item.an ? `<span class="text-[10px] bg-[#3a1022] text-rose-200 px-2 py-0.5 rounded font-mono">${escapeHtml(item.an)}</span>` : ""}
                         ${renderStatusBadge(item.status, true)}
                     </div>
-                    <div class="text-xs text-gray-400 space-y-0.5 pt-1">
-                        ${item.soi ? `<p class="truncate"><span class="text-gray-500">Soi:</span> ${escapeHtml(item.soi)}</p>` : ""}
-                        ${item.tara_regiune ? `<p class="truncate"><span class="text-gray-500">Origine:</span> ${escapeHtml(item.tara_regiune)}</p>` : ""}
-                        ${item.asocieri_culinare ? `<p class="truncate"><span class="text-gray-500">Asocieri:</span> ${escapeHtml(item.asocieri_culinare)}</p>` : ""}
+                    <div class="text-xs text-rose-200/75 space-y-0.5 pt-1">
+                        ${item.soi ? `<p class="truncate"><span class="text-rose-300/60">Soi:</span> ${escapeHtml(item.soi)}</p>` : ""}
+                        ${item.tara_regiune ? `<p class="truncate"><span class="text-rose-300/60">Origine:</span> ${escapeHtml(item.tara_regiune)}</p>` : ""}
+                        ${item.asocieri_culinare ? `<p class="truncate"><span class="text-rose-300/60">Asocieri:</span> ${escapeHtml(item.asocieri_culinare)}</p>` : ""}
                     </div>
                 </div>
             </div>
-            <div class="border-t border-gray-800 pt-2.5 flex items-center justify-end gap-1.5">
-                <button type="button" onclick="showDetails(${originalIndex})" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 border border-slate-600 text-white text-xs font-bold rounded-lg transition cursor-pointer">
+            <div class="border-t border-rose-900/50 pt-2.5 flex items-center justify-end gap-1.5">
+                <button type="button" onclick="showDetails(${originalIndex})" class="px-3 py-1 bg-rose-800 hover:bg-rose-700 border border-rose-700 text-white text-xs font-bold rounded-lg transition cursor-pointer">
                     <i class="fa-solid fa-eye mr-1"></i> Vezi
                 </button>
                 ${editBtn}
@@ -400,14 +400,14 @@ function renderResults() {
     if (filteredList.length === 0) {
         if (currentViewMode === "cards") {
             cardsContainer.innerHTML = `
-                <div class="col-span-full text-center py-8 text-sm text-gray-400 bg-gray-900/40 rounded-xl border border-gray-700/60">
+                <div class="col-span-full text-center py-8 text-sm text-rose-200/75 bg-[#1b0710]/60 rounded-xl border border-rose-900/50">
                     Nu există vinuri care să corespundă criteriilor selectate.
                 </div>
             `;
         } else {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="8" class="p-6 text-center text-sm text-gray-400">
+                    <td colspan="8" class="p-6 text-center text-sm text-rose-200/75">
                         Nu există vinuri care să corespundă criteriilor selectate.
                     </td>
                 </tr>
@@ -432,14 +432,14 @@ function renderResults() {
         filteredList.forEach(item => {
             const originalIndex = vinuriList.findIndex(x => x.cod === item.cod);
             const tr = document.createElement("tr");
-            tr.className = "hover:bg-gray-700/30 transition border-b border-gray-700/40 align-middle";
+            tr.className = "hover:bg-[#3a1022]/50 transition border-b border-rose-900/40 align-middle";
 
             const actionTd = isAdmin ? `
                 <td class="p-3 text-center whitespace-nowrap space-x-1">
-                    <button type="button" onclick="quickToggleStatus(${originalIndex})" class="p-1.5 text-amber-300 hover:bg-gray-700 rounded-lg transition cursor-pointer" title="Comută STOC / EPUIZAT">
+                    <button type="button" onclick="quickToggleStatus(${originalIndex})" class="p-1.5 text-amber-300 hover:bg-[#4c152d] rounded-lg transition cursor-pointer" title="Comută STOC / EPUIZAT">
                         <i class="fa-solid fa-arrows-rotate"></i>
                     </button>
-                    <button type="button" onclick="openModal('edit', ${originalIndex})" class="p-1.5 text-rose-300 hover:bg-gray-700 rounded-lg transition cursor-pointer" title="Modifică">
+                    <button type="button" onclick="openModal('edit', ${originalIndex})" class="p-1.5 text-rose-200 hover:bg-[#4c152d] rounded-lg transition cursor-pointer" title="Modifică">
                         <i class="fa-solid fa-pen-to-square"></i>
                     </button>
                 </td>
@@ -451,13 +451,13 @@ function renderResults() {
                         ${escapeHtml(item.nume_vin || "-")}
                     </button>
                 </td>
-                <td class="p-3 text-xs text-gray-300">${escapeHtml(item.producator || "-")}</td>
+                <td class="p-3 text-xs text-rose-100/90">${escapeHtml(item.producator || "-")}</td>
                 <td class="p-3 text-xs">${renderColorBadge(item.culoare, true)}</td>
-                <td class="p-3 text-xs text-gray-300">${escapeHtml(item.tip_zahar || "-")}</td>
-                <td class="p-3 text-xs text-gray-400 font-mono">${escapeHtml(item.an || "-")}</td>
+                <td class="p-3 text-xs text-rose-100/90">${escapeHtml(item.tip_zahar || "-")}</td>
+                <td class="p-3 text-xs text-rose-200/80 font-mono">${escapeHtml(item.an || "-")}</td>
                 <td class="p-3 text-center">${renderStatusBadge(item.status, true)}</td>
                 <td class="p-3 text-center whitespace-nowrap">
-                    <button type="button" onclick="showDetails(${originalIndex})" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 border border-slate-600 text-white text-xs font-bold rounded-lg transition cursor-pointer">
+                    <button type="button" onclick="showDetails(${originalIndex})" class="px-3 py-1 bg-rose-800 hover:bg-rose-700 border border-rose-700 text-white text-xs font-bold rounded-lg transition cursor-pointer">
                         <i class="fa-solid fa-eye mr-1"></i> Vezi
                     </button>
                 </td>
@@ -696,16 +696,16 @@ function showDetails(index) {
     document.getElementById("details-content").innerHTML = `
         <div class="flex flex-wrap items-center gap-2 mb-2">
             ${renderColorBadge(item.culoare)}
-            <span class="text-xs bg-gray-700 text-gray-200 px-2.5 py-0.5 rounded font-semibold">${escapeHtml(item.tip_zahar || "Sec")}</span>
-            ${item.an ? `<span class="text-xs bg-gray-900 text-gray-300 px-2.5 py-0.5 rounded border border-gray-700 font-mono">${escapeHtml(item.an)}</span>` : ""}
+            <span class="text-xs bg-[#3a1022] text-rose-100 px-2.5 py-0.5 rounded font-semibold">${escapeHtml(item.tip_zahar || "Sec")}</span>
+            ${item.an ? `<span class="text-xs bg-[#19060f] text-rose-200 px-2.5 py-0.5 rounded border border-rose-900/60 font-mono">${escapeHtml(item.an)}</span>` : ""}
             ${renderStatusBadge(item.status)}
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-gray-900/50 p-4 rounded-xl border border-gray-700/60">
-            <div><span class="text-[11px] uppercase text-gray-400 font-bold block">Cramă / Producător</span><span class="text-white font-semibold">${escapeHtml(item.producator || "-")}</span></div>
-            <div><span class="text-[11px] uppercase text-gray-400 font-bold block">Soi struguri</span><span class="text-gray-200">${escapeHtml(item.soi || "-")}</span></div>
-            <div class="sm:col-span-2"><span class="text-[11px] uppercase text-gray-400 font-bold block">Țară / Regiune</span><span class="text-gray-200">${escapeHtml(item.tara_regiune || "-")}</span></div>
-            <div class="sm:col-span-2"><span class="text-[11px] uppercase text-rose-300 font-bold block"><i class="fa-solid fa-utensils mr-1"></i> Asocieri culinare</span><span class="text-gray-200">${escapeHtml(item.asocieri_culinare || "-")}</span></div>
-            <div class="sm:col-span-2"><span class="text-[11px] uppercase text-gray-400 font-bold block">Notă / Observații</span><span class="text-gray-200 italic">${escapeHtml(item.observatii || "-")}</span></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-[#19060f]/75 p-4 rounded-xl border border-rose-900/60">
+            <div><span class="text-[11px] uppercase text-rose-300/70 font-bold block">Cramă / Producător</span><span class="text-white font-semibold">${escapeHtml(item.producator || "-")}</span></div>
+            <div><span class="text-[11px] uppercase text-rose-300/70 font-bold block">Soi struguri</span><span class="text-rose-100">${escapeHtml(item.soi || "-")}</span></div>
+            <div class="sm:col-span-2"><span class="text-[11px] uppercase text-rose-300/70 font-bold block">Țară / Regiune</span><span class="text-rose-100">${escapeHtml(item.tara_regiune || "-")}</span></div>
+            <div class="sm:col-span-2"><span class="text-[11px] uppercase text-rose-300 font-bold block"><i class="fa-solid fa-utensils mr-1"></i> Asocieri culinare</span><span class="text-rose-100">${escapeHtml(item.asocieri_culinare || "-")}</span></div>
+            <div class="sm:col-span-2"><span class="text-[11px] uppercase text-rose-300/70 font-bold block">Notă / Observații</span><span class="text-rose-100/90 italic">${escapeHtml(item.observatii || "-")}</span></div>
         </div>
     `;
 
@@ -750,59 +750,59 @@ function generateFormFieldsHTML() {
     container.innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="flex flex-col">
-                <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Denumire vin *</label>
-                <input type="text" id="form-nume" required class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
+                <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">Denumire vin *</label>
+                <input type="text" id="form-nume" required class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
             </div>
             <div class="flex flex-col">
-                <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Cramă / Producător *</label>
-                <input type="text" id="form-producator" required class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
+                <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">Cramă / Producător *</label>
+                <input type="text" id="form-producator" required class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
             </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
             <div class="flex flex-col">
-                <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">An recoltă</label>
-                <input type="text" id="form-an" maxlength="15" placeholder="ex: 2021" class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white placeholder-gray-500 focus:outline-none focus:border-rose-500">
+                <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">An recoltă</label>
+                <input type="text" id="form-an" maxlength="15" placeholder="ex: 2021" class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-500">
             </div>
             <div class="flex flex-col">
-                <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Status *</label>
-                <select id="form-status" class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
+                <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">Status *</label>
+                <select id="form-status" class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
                     ${buildSelectOptionsHTML(STATUS_OPTIONS, "STOC", false)}
                 </select>
             </div>
             <div class="flex flex-col">
-                <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Culoare</label>
-                <select id="form-culoare" class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
+                <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">Culoare</label>
+                <select id="form-culoare" class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
                     ${buildSelectOptionsHTML(CULOARE_OPTIONS, "Roșu", false)}
                 </select>
             </div>
             <div class="flex flex-col">
-                <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Tip (zahăr)</label>
-                <select id="form-zahar" class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
+                <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">Tip (zahăr)</label>
+                <select id="form-zahar" class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
                     ${buildSelectOptionsHTML(TIP_ZAHAR_OPTIONS, "Sec", false)}
                 </select>
             </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="flex flex-col">
-                <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Soi struguri</label>
-                <input type="text" id="form-soi" placeholder="ex: Fetească Neagră / Cupaj" class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white placeholder-gray-500 focus:outline-none focus:border-rose-500">
+                <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">Soi struguri</label>
+                <input type="text" id="form-soi" placeholder="ex: Fetească Neagră / Cupaj" class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-500">
             </div>
             <div class="flex flex-col">
-                <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Țară / Regiune</label>
-                <input type="text" id="form-regiune" placeholder="ex: România – Dealu Mare" class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white placeholder-gray-500 focus:outline-none focus:border-rose-500">
+                <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">Țară / Regiune</label>
+                <input type="text" id="form-regiune" placeholder="ex: România – Dealu Mare" class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-500">
             </div>
         </div>
         <div class="flex flex-col">
             <label class="text-[11px] font-bold text-rose-300 uppercase tracking-wider mb-1">Asocieri culinare</label>
-            <input type="text" id="form-asocieri" placeholder="ex: Carne roșie la grătar, brânzeturi maturate..." class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white placeholder-gray-500 focus:outline-none focus:border-rose-500">
+            <input type="text" id="form-asocieri" placeholder="ex: Carne roșie la grătar, brânzeturi maturate..." class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-500">
         </div>
         <div class="flex flex-col">
-            <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Notă / Observații</label>
-            <textarea id="form-observatii" rows="2" placeholder="Impresii de degustare, proveniență etc." class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white placeholder-gray-500 focus:outline-none focus:border-rose-500"></textarea>
+            <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">Notă / Observații</label>
+            <textarea id="form-observatii" rows="2" placeholder="Impresii de degustare, proveniență etc." class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-500"></textarea>
         </div>
         <div class="flex flex-col">
-            <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">URL Etichetă</label>
-            <input type="url" id="form-url-img" oninput="updateImagePreview(this.value)" placeholder="https://... sau încarcă poză din dreapta" class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-sm text-white placeholder-gray-500 focus:outline-none focus:border-rose-500">
+            <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">URL Etichetă</label>
+            <input type="url" id="form-url-img" oninput="updateImagePreview(this.value)" placeholder="https://... sau încarcă poză din dreapta" class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-500">
         </div>
     `;
 }
