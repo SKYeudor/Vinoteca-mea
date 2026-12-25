@@ -12,9 +12,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
-<body class="vinoteca-theme text-rose-50 min-h-screen font-sans">
+<body class="vinoteca-theme bg-[#5a1632] bg-gradient-to-br from-[#4b122a] via-[#611837] to-[#430f25] text-rose-50 min-h-screen font-sans">
 
     <header class="bg-[#230814]/95 backdrop-blur border-b border-rose-900/60 sticky top-0 z-50 shadow-md">
         <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
@@ -193,7 +193,7 @@
                     <p class="text-xs text-rose-100/90 mb-3 bg-[#19060f]/80 p-3 rounded-lg border border-rose-900/60">
                         <i class="fa-solid fa-circle-info text-rose-400 mr-1"></i>
                         Structură coloane Excel (separate prin Tab):
-                        <span class="font-mono text-rose-200">Denumire vin — Cramă / Producător — An — Status (STOC/EPUIZAT) — Culoare — Tip zahăr — Soi — Țară / Regiune — Asocieri culinare — Notă / Observații — URL Etichetă</span>
+                        <span class="font-mono text-rose-200">Denumire vin — Cramă / Producător — An — Status (STOC/EPUIZAT) — Culoare — Tip zahăr — Soi — Țară / Regiune — Preț (lei) — Data prețului (AAAA-LL-ZZ) — Asocieri culinare — Notă / Observații — URL Etichetă</span>
                     </p>
                     <textarea id="excel-paste-area" rows="4" placeholder="Lipește rândurile copiate din Excel aici..." class="w-full px-4 py-3 bg-[#19060f] border border-rose-900/70 rounded-xl text-xs text-rose-100 font-mono focus:outline-none focus:border-rose-500 placeholder-rose-300/40 mb-3"></textarea>
                     <div class="text-right">
@@ -217,6 +217,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.js"></script>
+    <script src="app.js?v=2"></script>
 </body>
 </html>

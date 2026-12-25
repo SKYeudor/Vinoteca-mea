@@ -48,6 +48,53 @@ function cleanYearOrNull(val) {
     return cleaned ? cleaned.slice(0, 15) : null;
 }
 
+function cleanPriceOrNull(val) {
+    const cleaned = cleanTextOrNull(val);
+    if (!cleaned) return null;
+    const normalized = cleaned.replace(",", ".").replace(/[^0-9.]/g, "");
+    if (!normalized) return null;
+    const num = parseFloat(normalized);
+    if (!Number.isFinite(num) || num < 0) return null;
+    return Math.round(num * 100) / 100;
+}
+
+function cleanDateOrNull(val) {
+    const cleaned = cleanTextOrNull(val);
+    if (!cleaned) return null;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(cleaned)) return cleaned;
+    const roMatch = cleaned.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+    if (roMatch) {
+        const d = roMatch[1].padStart(2, "0");
+        const m = roMatch[2].padStart(2, "0");
+        const y = roMatch[3];
+        return `${y}-${m}-${d}`;
+    }
+    return null;
+}
+
+function formatDateRo(isoDate) {
+    if (!isoDate) return "";
+    const parts = String(isoDate).split("-");
+    if (parts.length !== 3) return isoDate;
+    return `${parts[2]}.${parts[1]}.${parts[0]}`;
+}
+
+function formatPriceValue(pret) {
+    if (pret === null || pret === undefined || pret === "") return "";
+    const num = Number(pret);
+    if (!Number.isFinite(num)) return "";
+    return Number.isInteger(num) ? `${num} lei` : `${num.toFixed(2).replace(".", ",")} lei`;
+}
+
+function formatPriceInfo(pret, dataPret) {
+    const p = formatPriceValue(pret);
+    const d = formatDateRo(dataPret);
+    if (p && d) return `${p} (${d})`;
+    if (p) return p;
+    if (d) return `Data: ${d}`;
+    return "-";
+}
+
 function normalizeForMatch(str) {
     return String(str || "")
         .trim()
@@ -255,9 +302,10 @@ function buildTableHeaderUI() {
         <th class="p-3 sortable" onclick="handleHeaderSort('nume_vin')">Denumire vin ${getSortIndicator("nume_vin")}</th>
         <th class="p-3 sortable" onclick="handleHeaderSort('producator')">Cramă / Producător ${getSortIndicator("producator")}</th>
         <th class="p-3 sortable w-28" onclick="handleHeaderSort('culoare')">Culoare ${getSortIndicator("culoare")}</th>
-        <th class="p-3 sortable w-28" onclick="handleHeaderSort('tip_zahar')">Tip ${getSortIndicator("tip_zahar")}</th>
-        <th class="p-3 sortable w-24" onclick="handleHeaderSort('an')">An ${getSortIndicator("an")}</th>
-        <th class="p-3 sortable w-28 text-center" onclick="handleHeaderSort('status')">Status ${getSortIndicator("status")}</th>
+        <th class="p-3 sortable w-24" onclick="handleHeaderSort('tip_zahar')">Tip ${getSortIndicator("tip_zahar")}</th>
+        <th class="p-3 sortable w-20" onclick="handleHeaderSort('an')">An ${getSortIndicator("an")}</th>
+        <th class="p-3 sortable w-32" onclick="handleHeaderSort('pret')">Preț ${getSortIndicator("pret")}</th>
+        <th class="p-3 sortable w-24 text-center" onclick="handleHeaderSort('status')">Status ${getSortIndicator("status")}</th>
         <th class="p-3 text-center w-24">Detalii</th>
         ${actionsHtml}
     `;
@@ -351,6 +399,7 @@ function renderWineCard(item, originalIndex) {
                     <div class="text-xs text-rose-200/75 space-y-0.5 pt-1">
                         ${item.soi ? `<p class="truncate"><span class="text-rose-300/60">Soi:</span> ${escapeHtml(item.soi)}</p>` : ""}
                         ${item.tara_regiune ? `<p class="truncate"><span class="text-rose-300/60">Origine:</span> ${escapeHtml(item.tara_regiune)}</p>` : ""}
+                        ${(item.pret !== null && item.pret !== undefined) || item.data_pret ? `<p class="truncate"><span class="text-rose-300/60">Preț:</span> ${escapeHtml(formatPriceInfo(item.pret, item.data_pret))}</p>` : ""}
                         ${item.asocieri_culinare ? `<p class="truncate"><span class="text-rose-300/60">Asocieri:</span> ${escapeHtml(item.asocieri_culinare)}</p>` : ""}
                     </div>
                 </div>
@@ -390,6 +439,11 @@ function renderResults() {
     });
 
     filteredList.sort((a, b) => {
+        if (currentSortKey === "pret") {
+            const numA = a.pret !== null && a.pret !== undefined ? Number(a.pret) : -1;
+            const numB = b.pret !== null && b.pret !== undefined ? Number(b.pret) : -1;
+            return currentSortOrder === "asc" ? numA - numB : numB - numA;
+        }
         const valA = a[currentSortKey] ? String(a[currentSortKey]).trim() : "";
         const valB = b[currentSortKey] ? String(b[currentSortKey]).trim() : "";
         return currentSortOrder === "asc"
@@ -407,7 +461,7 @@ function renderResults() {
         } else {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="8" class="p-6 text-center text-sm text-rose-200/75">
+                    <td colspan="9" class="p-6 text-center text-sm text-rose-200/75">
                         Nu există vinuri care să corespundă criteriilor selectate.
                     </td>
                 </tr>
@@ -455,6 +509,7 @@ function renderResults() {
                 <td class="p-3 text-xs">${renderColorBadge(item.culoare, true)}</td>
                 <td class="p-3 text-xs text-rose-100/90">${escapeHtml(item.tip_zahar || "-")}</td>
                 <td class="p-3 text-xs text-rose-200/80 font-mono">${escapeHtml(item.an || "-")}</td>
+                <td class="p-3 text-xs text-rose-100/90">${escapeHtml(formatPriceInfo(item.pret, item.data_pret))}</td>
                 <td class="p-3 text-center">${renderStatusBadge(item.status, true)}</td>
                 <td class="p-3 text-center whitespace-nowrap">
                     <button type="button" onclick="showDetails(${originalIndex})" class="px-3 py-1 bg-rose-800 hover:bg-rose-700 border border-rose-700 text-white text-xs font-bold rounded-lg transition cursor-pointer">
@@ -703,7 +758,8 @@ function showDetails(index) {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-[#19060f]/75 p-4 rounded-xl border border-rose-900/60">
             <div><span class="text-[11px] uppercase text-rose-300/70 font-bold block">Cramă / Producător</span><span class="text-white font-semibold">${escapeHtml(item.producator || "-")}</span></div>
             <div><span class="text-[11px] uppercase text-rose-300/70 font-bold block">Soi struguri</span><span class="text-rose-100">${escapeHtml(item.soi || "-")}</span></div>
-            <div class="sm:col-span-2"><span class="text-[11px] uppercase text-rose-300/70 font-bold block">Țară / Regiune</span><span class="text-rose-100">${escapeHtml(item.tara_regiune || "-")}</span></div>
+            <div><span class="text-[11px] uppercase text-rose-300/70 font-bold block">Țară / Regiune</span><span class="text-rose-100">${escapeHtml(item.tara_regiune || "-")}</span></div>
+            <div><span class="text-[11px] uppercase text-rose-300/70 font-bold block">Preț la data</span><span class="text-rose-100 font-semibold">${escapeHtml(formatPriceInfo(item.pret, item.data_pret))}</span></div>
             <div class="sm:col-span-2"><span class="text-[11px] uppercase text-rose-300 font-bold block"><i class="fa-solid fa-utensils mr-1"></i> Asocieri culinare</span><span class="text-rose-100">${escapeHtml(item.asocieri_culinare || "-")}</span></div>
             <div class="sm:col-span-2"><span class="text-[11px] uppercase text-rose-300/70 font-bold block">Notă / Observații</span><span class="text-rose-100/90 italic">${escapeHtml(item.observatii || "-")}</span></div>
         </div>
@@ -792,6 +848,16 @@ function generateFormFieldsHTML() {
                 <input type="text" id="form-regiune" placeholder="ex: România – Dealu Mare" class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-500">
             </div>
         </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col">
+                <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">Preț (lei)</label>
+                <input type="number" step="0.01" min="0" id="form-pret" placeholder="ex: 145" class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-500">
+            </div>
+            <div class="flex flex-col">
+                <label class="text-[11px] font-bold text-rose-200/80 uppercase tracking-wider mb-1">Data prețului</label>
+                <input type="date" id="form-data-pret" class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500">
+            </div>
+        </div>
         <div class="flex flex-col">
             <label class="text-[11px] font-bold text-rose-300 uppercase tracking-wider mb-1">Asocieri culinare</label>
             <input type="text" id="form-asocieri" placeholder="ex: Carne roșie la grătar, brânzeturi maturate..." class="w-full px-3 py-1.5 bg-[#19060f] border border-rose-900/70 rounded-lg text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-500">
@@ -845,6 +911,8 @@ function openModal(mode, index = null) {
             document.getElementById("form-zahar").value = item.tip_zahar || "Sec";
             document.getElementById("form-soi").value = item.soi || "";
             document.getElementById("form-regiune").value = item.tara_regiune || "";
+            document.getElementById("form-pret").value = item.pret ?? "";
+            document.getElementById("form-data-pret").value = item.data_pret || "";
             document.getElementById("form-asocieri").value = item.asocieri_culinare || "";
             document.getElementById("form-observatii").value = item.observatii || "";
             document.getElementById("form-url-img").value = item.url_img || "";
@@ -889,6 +957,8 @@ async function saveElement(event) {
         tip_zahar: document.getElementById("form-zahar").value,
         soi: cleanTextOrNull(document.getElementById("form-soi").value),
         tara_regiune: cleanTextOrNull(document.getElementById("form-regiune").value),
+        pret: cleanPriceOrNull(document.getElementById("form-pret").value),
+        data_pret: cleanDateOrNull(document.getElementById("form-data-pret").value),
         asocieri_culinare: cleanTextOrNull(document.getElementById("form-asocieri").value),
         observatii: cleanTextOrNull(document.getElementById("form-observatii").value),
         url_img: rawImg
@@ -974,9 +1044,11 @@ async function processExcelPaste() {
             tip_zahar: matchOption(col[5], TIP_ZAHAR_OPTIONS, "Sec"),
             soi: cleanTextOrNull(col[6]),
             tara_regiune: cleanTextOrNull(col[7]),
-            asocieri_culinare: cleanTextOrNull(col[8]),
-            observatii: cleanTextOrNull(col[9]),
-            url_img: safeExternalUrl(col[10])
+            pret: cleanPriceOrNull(col[8]),
+            data_pret: cleanDateOrNull(col[9]),
+            asocieri_culinare: cleanTextOrNull(col[10]),
+            observatii: cleanTextOrNull(col[11]),
+            url_img: safeExternalUrl(col[12])
         });
     });
 
