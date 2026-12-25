@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinoteca Mea — Colecția Personală</title>
+    <meta name="theme-color" content="#4c0519">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Vinoteca Mea">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen font-sans">
+
+    <header class="bg-gray-800 border-b border-rose-950/60 sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <img src="icon-180.png" alt="Vinoteca Mea" class="w-9 h-9 rounded-xl shadow border border-rose-900/60 object-cover">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-bold tracking-wider text-white uppercase">Vinoteca Mea</h1>
+                        <span id="admin-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-900 text-green-300 border border-green-700 animate-pulse">ADMIN</span>
+                    </div>
+                    <p class="text-[11px] text-rose-300/80 tracking-wide">Colecția personală de vinuri</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="add-new-btn" onclick="openModal('add')" class="hidden px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold rounded-xl transition shadow-lg shadow-green-950/30 whitespace-nowrap cursor-pointer">
+                    <i class="fa-solid fa-plus mr-1.5"></i> Adaugă vin
+                </button>
+                <button id="admin-toggle-btn" onclick="toggleAdminMode()" class="px-4 py-2 bg-rose-700 hover:bg-rose-800 text-white text-sm font-semibold rounded-xl transition shadow-lg shadow-rose-950/30 whitespace-nowrap cursor-pointer">
+                    <i class="fa-solid fa-lock-open mr-1.5"></i> Actualizare date
+                </button>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+            <button onclick="switchStatusTab('Toate')" id="tab-Toate" class="px-5 py-2 rounded-lg text-sm font-bold uppercase transition whitespace-nowrap bg-rose-700 text-white shadow-md cursor-pointer">Toate</button>
+            <button onclick="switchStatusTab('STOC')" id="tab-STOC" class="px-5 py-2 rounded-lg text-sm font-bold uppercase transition whitespace-nowrap bg-gray-700/60 text-gray-300 hover:bg-gray-700 cursor-pointer">Stoc</button>
+            <button onclick="switchStatusTab('EPUIZAT')" id="tab-EPUIZAT" class="px-5 py-2 rounded-lg text-sm font-bold uppercase transition whitespace-nowrap bg-gray-700/60 text-gray-300 hover:bg-gray-700 cursor-pointer">Epuizat</button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+        <section class="bg-gray-800 rounded-2xl border border-gray-700 p-5 shadow-xl">
+            <h2 class="text-md font-bold tracking-wide text-gray-300 uppercase mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-sliders text-rose-400 text-sm"></i> Căutare
+            </h2>
+            <form id="search-form" onsubmit="handleSearch(event)" class="space-y-4">
+                <div id="filters-container" class="flex flex-wrap items-end gap-4 w-full"></div>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <button type="submit" class="px-5 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-600 text-white font-bold text-sm rounded-lg transition shadow-md cursor-pointer">Lansează Căutarea</button>
+                    <button type="button" onclick="resetCriteria()" class="px-5 py-2 bg-gray-600 hover:bg-gray-500 border border-gray-500 text-gray-200 font-bold text-sm rounded-lg transition cursor-pointer">Resetează Criterii</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="bg-gray-800 rounded-2xl border border-gray-700 p-5 shadow-xl flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h2 class="text-md font-bold tracking-wide text-gray-300 uppercase flex items-center gap-2">
+                    <i class="fa-solid fa-wine-bottle text-rose-400 text-sm"></i> Rezultate
+                </h2>
+                <div class="flex items-center gap-2 ml-auto">
+                    <div class="inline-flex rounded-lg bg-gray-900 p-1 border border-gray-700" role="group" aria-label="Mod afișare">
+                        <button type="button" id="view-btn-table" onclick="setViewMode('table')" class="px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer flex items-center gap-1.5">
+                            <i class="fa-solid fa-table"></i> Tabel
+                        </button>
+                        <button type="button" id="view-btn-cards" onclick="setViewMode('cards')" class="px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer flex items-center gap-1.5">
+                            <i class="fa-solid fa-grip"></i> Carduri
+                        </button>
+                    </div>
+                    <span id="item-count" class="text-xs bg-gray-700 text-gray-300 px-2.5 py-1.5 rounded-md font-mono font-bold">0 vinuri identificate</span>
+                </div>
+            </div>
+            <div id="table-container" class="overflow-x-auto rounded-xl border border-gray-700">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr id="table-header-row" class="bg-gray-900/60 border-b border-gray-700 text-gray-300 text-xs font-bold uppercase tracking-wider"></tr>
+                    </thead>
+                    <tbody id="data-tbody" class="text-sm divide-y divide-gray-700/60 text-gray-300"></tbody>
+                </table>
+            </div>
+            <div id="cards-container" class="hidden grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+    </main>
+
+    <!-- Modal parolă admin -->
+    <div id="password-modal" class="fixed inset-0 bg-black/80 z-60 flex items-center justify-center p-4 hidden">
+        <div class="bg-gray-800 border border-gray-700 rounded-2xl w-full max-w-xs p-5 shadow-2xl relative">
+            <h3 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-key text-rose-400"></i> Securizare date
+            </h3>
+            <input type="password" id="password-input" onkeydown="if(event.key === 'Enter') verifyAdminPassword()" placeholder="Introdu parola..." class="w-full px-3 py-1.5 bg-gray-900 border border-gray-600 rounded-lg text-sm text-white focus:outline-none focus:border-rose-500 mb-4">
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closePasswordModal()" class="px-3 py-1.5 bg-gray-600 hover:bg-gray-500 text-gray-200 text-xs font-bold rounded-lg transition cursor-pointer">Anulează</button>
+                <button type="button" onclick="verifyAdminPassword()" class="px-3 py-1.5 bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold rounded-lg transition shadow-md cursor-pointer">Confirmă</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Vezi Detalii -->
+    <div id="details-modal" class="fixed inset-0 bg-black/80 z-60 flex justify-center p-4 hidden overflow-y-auto items-start pt-10 sm:pt-16">
+        <div class="bg-gray-800 border border-gray-700 rounded-2xl w-full max-w-3xl p-6 shadow-2xl relative my-auto">
+            <div class="flex items-center justify-between gap-3 border-b border-gray-700 pb-3 mb-5">
+                <h2 id="details-modal-title" class="text-lg font-bold text-white tracking-wide flex items-center gap-2">
+                    <i class="fa-solid fa-wine-glass text-rose-400"></i> Detalii vin
+                </h2>
+                <div class="flex items-center gap-3 shrink-0">
+                    <span class="text-[10px] bg-rose-950/70 text-rose-200 px-2.5 py-1 rounded border border-rose-800 uppercase font-bold tracking-widest">Vinoteca Mea</span>
+                    <button type="button" onclick="closeDetailsModal()" class="text-gray-400 hover:text-white transition-colors text-xl p-1 cursor-pointer leading-none" title="Închide">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-6 items-start">
+                <div class="flex flex-col items-center mx-auto sm:mx-0 shrink-0">
+                    <div id="details-image-wrapper" class="flex items-center justify-center bg-gray-900 border border-gray-700 rounded-xl overflow-hidden shadow-lg relative" style="width: 160px; height: 225px;">
+                        <i id="details-image-placeholder" class="fa-regular fa-image text-3xl text-gray-600"></i>
+                        <img id="details-image-element" class="hidden absolute inset-0 w-full h-full object-cover" src="" alt="Etichetă vin">
+                    </div>
+                </div>
+                <div id="details-content" class="flex-1 w-full space-y-3"></div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-6 pt-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="details-edit-btn" onclick="editFromDetails()" class="hidden px-4 py-2 bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs rounded-lg transition shadow cursor-pointer">
+                        <i class="fa-solid fa-pen-to-square mr-1.5"></i> Modifică
+                    </button>
+                    <button type="button" id="details-status-toggle-btn" onclick="toggleStatusFromDetails()" class="hidden px-4 py-2 bg-amber-700 hover:bg-amber-600 text-white font-bold text-xs rounded-lg transition shadow cursor-pointer">
+                        Schimbă status
+                    </button>
+                </div>
+                <button type="button" onclick="closeDetailsModal()" class="ml-auto px-5 py-2 bg-gray-600 hover:bg-gray-500 text-gray-200 font-bold text-xs rounded-lg transition cursor-pointer">Închide</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Adăugare / Modificare -->
+    <div id="crud-modal" class="fixed inset-0 bg-black/80 z-60 flex justify-center p-4 hidden overflow-y-auto items-start pt-10 sm:pt-16">
+        <div class="bg-gray-800 border border-gray-700 rounded-2xl w-full max-w-4xl p-6 shadow-2xl relative my-auto">
+            <div class="flex items-center justify-between gap-3 border-b border-gray-700 pb-3 mb-5">
+                <h2 id="crud-modal-title" class="text-lg font-bold text-white tracking-wide uppercase flex items-center gap-2">
+                    <i class="fa-solid fa-wine-bottle text-rose-400"></i> Adăugare vin
+                </h2>
+                <div class="flex items-center gap-3 shrink-0">
+                    <span class="text-[10px] bg-rose-950/70 text-rose-200 px-2.5 py-1 rounded border border-rose-800 uppercase font-bold tracking-widest">Vinoteca Mea</span>
+                    <button type="button" onclick="closeModal()" class="text-gray-400 hover:text-white transition-colors text-xl p-1 cursor-pointer leading-none" title="Închide">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <form id="crud-form" onsubmit="saveElement(event)">
+                <input type="hidden" id="form-edit-index">
+                <input type="hidden" id="form-cod">
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                    <div id="dynamic-form-fields" class="lg:col-span-2 space-y-4"></div>
+
+                    <div class="flex flex-col items-center justify-start border-t lg:border-t-0 lg:border-l border-gray-700/50 lg:pl-6 pt-4 lg:pt-0">
+                        <label class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Etichetă (160×225)</label>
+                        <div id="image-wrapper" class="flex items-center justify-center bg-gray-900 border-2 border-dashed border-gray-600 rounded-xl overflow-hidden shadow-inner p-1.5 transition-all duration-200" style="width: 160px; height: 225px;">
+                            <div id="image-preview-container" class="w-full h-full flex flex-col items-center justify-center text-center p-2 relative">
+                                <i id="image-placeholder-icon" class="fa-regular fa-image text-2xl text-gray-600 mb-1"></i>
+                                <span id="image-placeholder-text" class="text-[10px] text-gray-500">Fără etichetă</span>
+                                <img id="image-preview-element" class="hidden absolute inset-0 w-full h-full object-cover rounded-md" src="" alt="Previzualizare etichetă">
+                            </div>
+                        </div>
+                        <p id="image-status-msg" class="text-[11px] text-center mt-2 min-h-[16px]"></p>
+                        <div class="mt-2 w-full max-w-[200px] flex flex-col gap-1.5">
+                            <input type="file" id="image-file-input" accept="image/*" class="hidden" onchange="handleImageFileUpload(event)">
+                            <button type="button" id="image-upload-btn" onclick="document.getElementById('image-file-input').click()" class="w-full px-3 py-1.5 bg-slate-700 hover:bg-slate-600 border border-slate-600 text-white text-xs font-semibold rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-upload"></i> Încarcă poză
+                            </button>
+                            <button type="button" id="image-clear-btn" onclick="clearImageField()" class="hidden w-full px-3 py-1 bg-gray-700 hover:bg-gray-600 text-gray-300 text-[11px] font-semibold rounded-lg transition cursor-pointer">
+                                Elimină imaginea
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="excel-import-zone" class="hidden mt-6 pt-4 border-t border-gray-700 bg-gray-900/40 p-5 rounded-xl">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 border-b border-gray-700 pb-3">
+                        <div class="flex items-center gap-2 text-rose-300 font-bold text-sm uppercase tracking-wide">
+                            <i class="fa-solid fa-file-import"></i> Preluare / Import Excel (XLSX)
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-300 mb-3 bg-gray-900/60 p-3 rounded-lg border border-gray-700/60">
+                        <i class="fa-solid fa-circle-info text-rose-400 mr-1"></i>
+                        Structură coloane Excel (separate prin Tab):
+                        <span class="font-mono text-rose-200">Denumire vin — Cramă / Producător — An — Status (STOC/EPUIZAT) — Culoare — Tip zahăr — Soi — Țară / Regiune — Asocieri culinare — Notă / Observații — URL Etichetă</span>
+                    </p>
+                    <textarea id="excel-paste-area" rows="4" placeholder="Lipește rândurile copiate din Excel aici..." class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl text-xs text-gray-200 font-mono focus:outline-none focus:border-rose-500 placeholder-gray-600 mb-3"></textarea>
+                    <div class="text-right">
+                        <button type="button" onclick="processExcelPaste()" class="px-5 py-2 bg-green-600 hover:bg-green-700 text-white font-bold text-xs rounded-xl transition shadow-lg cursor-pointer">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Execută importul datelor
+                        </button>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-700 mt-6 pt-4 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <button type="button" id="form-delete-btn" onclick="deleteCurrentElement()" class="hidden px-5 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded-lg transition shadow-md cursor-pointer">Șterge</button>
+                    </div>
+                    <div class="flex items-center gap-3 ml-auto">
+                        <button type="button" onclick="resetFormFields()" class="px-5 py-2 bg-gray-600 hover:bg-gray-500 text-gray-200 font-bold text-sm rounded-lg transition cursor-pointer">Resetează</button>
+                        <button type="submit" id="form-save-btn" class="px-6 py-2 bg-rose-700 hover:bg-rose-800 text-white font-bold text-sm rounded-lg transition shadow-lg cursor-pointer">Salvează</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>
