@@ -1,10 +1,10 @@
-/* Stiluri personalizate pentru Vinoteca Mea (Temă Burgund) */
+/* Stiluri personalizate pentru Vinoteca Mea (Temă Burgund Deschis) */
 .hidden {
     display: none !important;
 }
 body.vinoteca-theme {
-    background-color: #5a1632;
-    background-image: linear-gradient(145deg, #4b122a 0%, #611837 52%, #430f25 100%);
+    background-color: #7a2246;
+    background-image: linear-gradient(145deg, #6d1e3e 0%, #8a2850 52%, #631a38 100%);
     background-attachment: fixed;
 }
 th.sortable {
@@ -12,6 +12,6 @@ th.sortable {
     user-select: none;
 }
 th.sortable:hover {
-    background-color: #4c132b;
+    background-color: #6b1e3f;
     color: #ffffff;
 }
