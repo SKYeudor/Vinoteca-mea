@@ -95,6 +95,20 @@ function formatPriceInfo(pret, dataPret) {
     return "-";
 }
 
+function parseStrictNote(val) {
+    const cleaned = cleanTextOrNull(val);
+    if (!cleaned) return { ok: true, value: null };
+    const normalized = cleaned.replace(",", ".");
+    if (!/^\d+(\.\d{1,2})?$/.test(normalized)) {
+        return { ok: false, error: "Nota trebuie să fie un număr între 1.00 și 10.00 (cu cel mult două zecimale)." };
+    }
+    const num = parseFloat(normalized);
+    if (!Number.isFinite(num) || num < 1 || num > 10) {
+        return { ok: false, error: "Nota trebuie să fie cuprinsă între 1.00 și 10.00." };
+    }
+    return { ok: true, value: num.toFixed(2) };
+}
+
 function getUniqueYears() {
     const set = new Set();
     vinuriList.forEach(v => {
@@ -369,8 +383,7 @@ function renderWineCard(item, originalIndex) {
                     <div class="text-xs text-rose-100/80 space-y-0.5 pt-1">
                         ${item.soi ? `<p class="truncate"><span class="text-rose-200/65">Soi:</span> ${escapeHtml(item.soi)}</p>` : ""}
                         ${item.tara_regiune ? `<p class="truncate"><span class="text-rose-200/65">Origine:</span> ${escapeHtml(item.tara_regiune)}</p>` : ""}
-                        ${(item.pret !== null && item.pret !== undefined) || item.data_pret ? `<p class="truncate"><span class="text-rose-200/65">Preț:</span> ${escapeHtml(formatPriceInfo(item.pret, item.data_pret))}</p>` : ""}
-                        ${item.asocieri_culinare ? `<p class="truncate"><span class="text-rose-200/65">Asocieri:</span> ${escapeHtml(item.asocieri_culinare)}</p>` : ""}
+                        ${item.asocieri_culinare ? `<p class="truncate"><span class="text-rose-200/65">Caracteristici:</span> ${escapeHtml(item.asocieri_culinare)}</p>` : ""}
                     </div>
                 </div>
             </div>
@@ -730,8 +743,8 @@ function showDetails(index) {
             <div><span class="text-[11px] uppercase text-rose-200/75 font-bold block">Soi struguri</span><span class="text-rose-50">${escapeHtml(item.soi || "-")}</span></div>
             <div><span class="text-[11px] uppercase text-rose-200/75 font-bold block">Țară / Regiune</span><span class="text-rose-50">${escapeHtml(item.tara_regiune || "-")}</span></div>
             <div><span class="text-[11px] uppercase text-rose-200/75 font-bold block">Preț la data</span><span class="text-rose-50 font-semibold">${escapeHtml(formatPriceInfo(item.pret, item.data_pret))}</span></div>
-            <div class="sm:col-span-2"><span class="text-[11px] uppercase text-rose-200 font-bold block"><i class="fa-solid fa-utensils mr-1"></i> Asocieri culinare</span><span class="text-rose-50">${escapeHtml(item.asocieri_culinare || "-")}</span></div>
-            <div class="sm:col-span-2"><span class="text-[11px] uppercase text-rose-200/75 font-bold block">Notă / Observații</span><span class="text-rose-100/90 italic">${escapeHtml(item.observatii || "-")}</span></div>
+            <div class="sm:col-span-2"><span class="text-[11px] uppercase text-rose-200 font-bold block mb-1"><i class="fa-solid fa-utensils mr-1"></i> Caracteristici &amp; Asocieri culinare</span><p class="text-rose-50 whitespace-pre-line leading-relaxed">${escapeHtml(item.asocieri_culinare || "-")}</p></div>
+            <div class="sm:col-span-2"><span class="text-[11px] uppercase text-rose-200/75 font-bold block">Notă</span><span class="text-rose-100 font-mono font-semibold">${escapeHtml(item.observatii || "-")}</span></div>
         </div>
     `;
 
@@ -829,16 +842,19 @@ function generateFormFieldsHTML() {
             </div>
         </div>
         <div class="flex flex-col">
-            <label class="text-[11px] font-bold text-rose-200 uppercase tracking-wider mb-1">Asocieri culinare</label>
-            <input type="text" id="form-asocieri" placeholder="ex: Carne roșie la grătar, brânzeturi maturate..." class="w-full px-3 py-1.5 bg-[#380e20] border border-rose-300/25 rounded-lg text-sm text-white placeholder-rose-200/50 focus:outline-none focus:border-rose-400">
+            <label class="text-[11px] font-bold text-rose-200 uppercase tracking-wider mb-1">Caracteristici &amp; Asocieri culinare</label>
+            <textarea id="form-asocieri" rows="3" placeholder="Caracteristici ale vinului, temperatură de servire, asocieri culinare..." class="w-full px-3 py-2 bg-[#380e20] border border-rose-300/25 rounded-lg text-sm text-white placeholder-rose-200/50 focus:outline-none focus:border-rose-400 resize-y min-h-[76px]"></textarea>
         </div>
-        <div class="flex flex-col">
-            <label class="text-[11px] font-bold text-rose-100/90 uppercase tracking-wider mb-1">Notă / Observații</label>
-            <textarea id="form-observatii" rows="2" placeholder="Impresii de degustare, proveniență etc." class="w-full px-3 py-1.5 bg-[#380e20] border border-rose-300/25 rounded-lg text-sm text-white placeholder-rose-200/50 focus:outline-none focus:border-rose-400"></textarea>
-        </div>
-        <div class="flex flex-col">
-            <label class="text-[11px] font-bold text-rose-100/90 uppercase tracking-wider mb-1">URL Etichetă</label>
-            <input type="url" id="form-url-img" oninput="updateImagePreview(this.value)" placeholder="https://... sau încarcă poză din dreapta" class="w-full px-3 py-1.5 bg-[#380e20] border border-rose-300/25 rounded-lg text-sm text-white placeholder-rose-200/50 focus:outline-none focus:border-rose-400">
+        <div class="flex flex-col sm:flex-row gap-4 items-start">
+            <div class="flex flex-col w-full sm:w-32 shrink-0">
+                <label class="text-[11px] font-bold text-rose-100/90 uppercase tracking-wider mb-1">Notă (1–10)</label>
+                <input type="number" step="0.01" min="1" max="10" id="form-observatii" placeholder="10.00" class="w-full px-3 py-1.5 bg-[#380e20] border border-rose-300/25 rounded-lg text-sm text-white font-mono placeholder-rose-200/50 focus:outline-none focus:border-rose-400">
+                <span id="old-note-hint" class="hidden text-[10px] text-amber-300/90 mt-1"></span>
+            </div>
+            <div class="flex flex-col flex-1 w-full min-w-0">
+                <label class="text-[11px] font-bold text-rose-100/90 uppercase tracking-wider mb-1">URL Etichetă</label>
+                <input type="url" id="form-url-img" oninput="updateImagePreview(this.value)" placeholder="https://... sau încarcă poză din dreapta" class="w-full px-3 py-1.5 bg-[#380e20] border border-rose-300/25 rounded-lg text-sm text-white placeholder-rose-200/50 focus:outline-none focus:border-rose-400">
+            </div>
         </div>
     `;
 }
@@ -878,7 +894,19 @@ function openModal(mode, index = null) {
             document.getElementById("form-pret").value = item.pret ?? "";
             document.getElementById("form-data-pret").value = item.data_pret || "";
             document.getElementById("form-asocieri").value = item.asocieri_culinare || "";
-            document.getElementById("form-observatii").value = item.observatii || "";
+            const obsInput = document.getElementById("form-observatii");
+            const oldHint = document.getElementById("old-note-hint");
+            const parsedOld = parseStrictNote(item.observatii);
+            if (parsedOld.ok) {
+                obsInput.value = parsedOld.value || "";
+                if (oldHint) { oldHint.textContent = ""; oldHint.classList.add("hidden"); }
+            } else {
+                obsInput.value = "";
+                if (oldHint && item.observatii) {
+                    oldHint.textContent = "Anterior: " + item.observatii;
+                    oldHint.classList.remove("hidden");
+                }
+            }
             document.getElementById("form-url-img").value = item.url_img || "";
             updateImagePreview(item.url_img || "");
         }
@@ -905,6 +933,12 @@ async function saveElement(event) {
         return;
     }
 
+    const noteResult = parseStrictNote(document.getElementById("form-observatii").value);
+    if (!noteResult.ok) {
+        alert(noteResult.error);
+        return;
+    }
+
     const rawImg = cleanTextOrNull(document.getElementById("form-url-img").value);
     if (rawImg && !safeExternalUrl(rawImg)) {
         alert("URL Etichetă trebuie să înceapă cu http:// sau https:// (sau să fie lăsat gol).");
@@ -924,7 +958,7 @@ async function saveElement(event) {
         pret: cleanPriceOrNull(document.getElementById("form-pret").value),
         data_pret: cleanDateOrNull(document.getElementById("form-data-pret").value),
         asocieri_culinare: cleanTextOrNull(document.getElementById("form-asocieri").value),
-        observatii: cleanTextOrNull(document.getElementById("form-observatii").value),
+        observatii: noteResult.value,
         url_img: rawImg
     };
 
